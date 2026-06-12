@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palak Narula — XR & Game Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #09090f;
+      --bg2:       #0f0f1a;
+      --card:      #13131f;
+      --cyan:      #00e5ff;
+      --violet:    #7c3aed;
+      --violet-l:  #a855f7;
+      --body:      #b0b0cc;
+      --light:     #e0e0f0;
+      --border:    rgba(0,229,255,0.12);
+      --glow:      rgba(0,229,255,0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--body);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── GRID BACKGROUND ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(9,9,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 1rem;
+      color: var(--cyan);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+    }
+    .nav-logo span { color: var(--violet-l); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--body);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.3s forwards;
+    }
+    .hero-eyebrow::before { content: '> '; opacity: 0.5; }
+
+    .hero-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      font-weight: 700;
+      line-height: 1.0;
+      color: var(--light);
+      letter-spacing: -0.03em;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.5s forwards;
+    }
+    .hero-name .glitch {
+      position: relative;
+      display: inline-block;
+      color: var(--cyan);
+      text-shadow: 0 0 30px rgba(0,229,255,0.4);
+    }
+    .hero-name .glitch::before,
+    .hero-name .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+    .hero-name .glitch::before {
+      color: var(--violet-l);
+      animation: glitch1 4s infinite;
+      clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
+    }
+    .hero-name .glitch::after {
+      color: #00ff88;
+      animation: glitch2 4s infinite;
+      clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+    }
+
+    .hero-role {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 300;
+      color: var(--body);
+      margin-top: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.8s forwards;
+    }
+    .hero-role strong { color: var(--violet-l); font-weight: 500; }
+
+    .hero-desc {
+      max-width: 560px;
+      margin: 1.5rem auto 0;
+      font-size: 0.95rem;
+      color: var(--body);
+      opacity: 0;
+      animation: fadeUp 0.7s 1s forwards;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp 0.7s 1.2s forwards;
+    }
+    .btn {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.75rem 1.8rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--cyan);
+      color: #09090f;
+      border: 1px solid var(--cyan);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 24px rgba(0,229,255,0.5);
+      transform: translateY(-2px);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--cyan);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 0 16px rgba(0,229,255,0.2);
+      transform: translateY(-2px);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: rgba(0,229,255,0.4);
+      animation: pulse 2s infinite;
+      opacity: 0;
+      animation: fadeIn 1s 2s forwards, pulse 2s 3s infinite;
+    }
+    .scroll-hint::after {
+      content: '';
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(0,229,255,0.4), transparent);
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    .section-label::before { content: '// '; opacity: 0.5; }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--light);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, var(--cyan), transparent);
+      margin-bottom: 3rem;
+      opacity: 0.25;
+    }
+
+    /* ── ABOUT ── */
+    #about .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-photo {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: rgba(0,229,255,0.3);
+      letter-spacing: 0.1em;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-photo::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(124,58,237,0.08), rgba(0,229,255,0.05));
+    }
+    .about-photo-inner {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #09090f;
+    }
+    .about-text p { margin-bottom: 1rem; font-size: 0.95rem; }
+    .about-text p:last-child { margin-bottom: 0; }
+    .highlight { color: var(--cyan); }
+    .highlight-v { color: var(--violet-l); }
+
+    /* ── PROJECTS ── */
+    #projects .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .project-card:hover {
+      border-color: rgba(0,229,255,0.35);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,229,255,0.1);
+    }
+    .project-thumb {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, #0f0f20, #1a0f2e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: rgba(0,229,255,0.25);
+      letter-spacing: 0.1em;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .project-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,229,255,0.015) 2px,
+        rgba(0,229,255,0.015) 4px
+      );
+    }
+    .project-thumb-icon {
+      font-size: 2.5rem;
+      z-index: 1;
+    }
+    .project-body { padding: 1.4rem; }
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.8rem;
+    }
+    .tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 3px;
+      background: rgba(0,229,255,0.07);
+      color: var(--cyan);
+      border: 1px solid rgba(0,229,255,0.15);
+    }
+    .tag.violet {
+      background: rgba(124,58,237,0.1);
+      color: var(--violet-l);
+      border-color: rgba(124,58,237,0.2);
+    }
+    .project-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--light);
+      margin-bottom: 0.4rem;
+    }
+    .project-desc { font-size: 0.88rem; line-height: 1.6; color: var(--body); }
+
+    /* ── SKILLS ── */
+    #skills .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+    .skill-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.4rem;
+    }
+    .skill-group-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .skill-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .skill-list li {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--body);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .skill-list li::before {
+      content: '▸';
+      color: var(--cyan);
+      font-size: 0.6rem;
+      opacity: 0.7;
+    }
+
+    /* ── RESUME ── */
+    #resume .resume-inner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3rem;
+      text-align: center;
+    }
+    .resume-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .resume-inner h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--light);
+      margin-bottom: 0.6rem;
+    }
+    .resume-inner p { font-size: 0.9rem; margin-bottom: 1.8rem; }
+    .timeline {
+      text-align: left;
+      margin-top: 2.5rem;
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 160px;
+      top: 0.4rem;
+      bottom: -2rem;
+      width: 1px;
+      background: var(--border);
+    }
+    .timeline-item:last-child::before { display: none; }
+    .timeline-date {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--cyan);
+      text-align: right;
+      padding-top: 0.2rem;
+      letter-spacing: 0.05em;
+    }
+    .timeline-content { padding-left: 1.5rem; position: relative; }
+    .timeline-content::before {
+      content: '';
+      position: absolute;
+      left: -0.35rem;
+      top: 0.4rem;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+    .timeline-role {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--light);
+    }
+    .timeline-company { font-size: 0.85rem; color: var(--violet-l); margin-bottom: 0.3rem; }
+    .timeline-desc { font-size: 0.85rem; }
+
+    /* ── CONTACT ── */
+    #contact { text-align: center; }
+    #contact .contact-inner {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    #contact p { font-size: 0.95rem; margin-bottom: 2rem; }
+    .contact-links {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--body);
+      text-decoration: none;
+      padding: 0.75rem 1.4rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--card);
+      transition: all 0.25s;
+    }
+    .contact-link:hover {
+      color: var(--cyan);
+      border-color: rgba(0,229,255,0.4);
+      box-shadow: 0 0 16px rgba(0,229,255,0.12);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: rgba(176,176,204,0.35);
+      letter-spacing: 0.08em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+    @keyframes glitch1 {
+      0%, 90%, 100% { transform: translate(0); opacity: 0; }
+      91% { transform: translate(-3px, 1px); opacity: 0.7; }
+      92% { transform: translate(3px, -1px); opacity: 0.7; }
+      93% { transform: translate(0); opacity: 0; }
+    }
+    @keyframes glitch2 {
+      0%, 94%, 100% { transform: translate(0); opacity: 0; }
+      95% { transform: translate(3px, 2px); opacity: 0.5; }
+      96% { transform: translate(-3px, -2px); opacity: 0.5; }
+      97% { transform: translate(0); opacity: 0; }
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      #about .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .timeline-item::before { display: none; }
+      .timeline-date { text-align: left; }
+      .timeline-content { padding-left: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#hero">PN<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="hero-eyebrow">XR &amp; Game Developer</p>
+    <h1 class="hero-name">
+      <span class="glitch" data-text="Palak">Palak</span><br/>
+      <span style="color: var(--light);">Narula</span>
+    </h1>
+    <p class="hero-role">
+      Building <strong>immersive worlds</strong> at the intersection of<br/>
+      VR, real-time 3D &amp; multiplayer systems
+    </p>
+    <p class="hero-desc">
+      5+ years shipping games and XR experiences — from hyper-casual mobile titles
+      to networked VR applications with geospatial 3D maps running on physical tables.
+    </p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#projects">View Projects</a>
+      <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+    </div>
+    <div class="scroll-hint">scroll</div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">About</p>
+    <h2 class="section-title">The Person Behind the Code</h2>
+    <div class="section-divider"></div>
+    <div class="about-grid reveal">
+      <div class="about-photo">
+        <div class="about-photo-inner">PN</div>
+      </div>
+      <div class="about-text">
+        <p>
+          I'm <span class="highlight">Palak Narula</span>, a game developer specialising in
+          <span class="highlight-v">VR/XR applications</span> and real-time multiplayer systems.
+          Currently building a VR tabletop application that renders a live
+          <span class="highlight">Cesium 3D geospatial map</span> on a physical table with
+          collaborative multiplayer networking.
+        </p>
+        <p>
+          My work spans the full dev lifecycle — from gameplay programming and
+          physics systems to networked architectures and XR interaction design.
+          I thrive in environments where cutting-edge tech meets creative problem solving.
+        </p>
+        <p>
+          When I'm not pushing commits, I'm exploring new XR frameworks, tinkering
+          with spatial computing concepts, and thinking about how immersive tech
+          can reshape how humans interact with information.
+        </p>
+        <p style="margin-top: 1.5rem;">
+          <a class="btn btn-ghost" href="mailto:palak.narula123@gmail.com" style="display:inline-block; font-size:0.8rem;">
+            palak.narula123@gmail.com
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label">Projects</p>
+    <h2 class="section-title">Things I've Built</h2>
+    <div class="section-divider"></div>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-thumb">
+          <div class="project-thumb-icon">🌍</div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag">Unity</span>
+            <span class="tag violet">VR / XR</span>
+            <span class="tag">Cesium</span>
+            <span class="tag">Netcode</span>
+          </div>
+          <p class="project-title">VR Tabletop Geospatial Map</p>
+          <p class="project-desc">
+            A multiplayer VR application that streams a live Cesium 3D tileset onto a
+            physical table surface. Features geo-locked polyline drawing, section-box clipping,
+            and real-time networked collaboration.
+          </p>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-thumb">
+          <div class="project-thumb-icon">🎮</div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag">Unity</span>
+            <span class="tag">C#</span>
+            <span class="tag violet">Platformer</span>
+          </div>
+          <p class="project-title">Platformer Game</p>
+          <p class="project-desc">
+            A polished 2D/3D platformer featuring responsive movement systems,
+            custom physics interactions, and handcrafted level design. Add your project details here.
+          </p>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-thumb">
+          <div class="project-thumb-icon">🔫</div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag">Unity</span>
+            <span class="tag">C#</span>
+            <span class="tag violet">Shooter</span>
+          </div>
+          <p class="project-title">Shooter Project</p>
+          <p class="project-desc">
+            Fast-paced shooter with tight gunplay mechanics, AI enemy systems,
+            and procedurally generated encounter zones. Add your project details here.
+          </p>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-thumb">
+          <div class="project-thumb-icon">🃏</div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag">Unity</span>
+            <span class="tag violet">Rogue-like</span>
+            <span class="tag">C#</span>
+          </div>
+          <p class="project-title">Rogue-like Card Game</p>
+          <p class="project-desc">
+            Procedurally generated runs with a card-based combat system, progressive
+            difficulty scaling, and persistent meta-progression. Add your project details here.
+          </p>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-thumb">
+          <div class="project-thumb-icon">🧩</div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag">Unity</span>
+            <span class="tag violet">Puzzle</span>
+            <span class="tag">Mobile</span>
+          </div>
+          <p class="project-title">Puzzle Game</p>
+          <p class="project-desc">
+            A satisfying puzzle game with escalating mechanics, clean UI, and
+            optimised performance for mobile platforms. Add your project details here.
+          </p>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-thumb">
+          <div class="project-thumb-icon">⚡</div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag">Unity</span>
+            <span class="tag violet">Hyper-casual</span>
+            <span class="tag">Mobile</span>
+          </div>
+          <p class="project-title">Hyper-Casual Title</p>
+          <p class="project-desc">
+            Addictive one-tap gameplay loop designed for maximum retention, fast
+            iteration, and monetisation-ready architecture. Add your project details here.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">Skills</p>
+    <h2 class="section-title">Tech Stack</h2>
+    <div class="section-divider"></div>
+    <div class="skills-grid">
+
+      <div class="skill-group reveal">
+        <p class="skill-group-title">Engines & Frameworks</p>
+        <ul class="skill-list">
+          <li>Unity (URP / HDRP)</li>
+          <li>XR Interaction Toolkit</li>
+          <li>CesiumForUnity</li>
+          <li>Unity Netcode</li>
+          <li>Odin Inspector</li>
+        </ul>
+      </div>
+
+      <div class="skill-group reveal">
+        <p class="skill-group-title">Languages</p>
+        <ul class="skill-list">
+          <li>C# (primary)</li>
+          <li>HLSL / ShaderLab</li>
+          <li>Python (tooling)</li>
+          <li>JSON / XML</li>
+        </ul>
+      </div>
+
+      <div class="skill-group reveal">
+        <p class="skill-group-title">XR & Spatial</p>
+        <ul class="skill-list">
+          <li>Meta Quest development</li>
+          <li>Hand tracking / controllers</li>
+          <li>Geospatial / ECEF maths</li>
+          <li>VR UI / World-space canvas</li>
+          <li>AR Foundation</li>
+        </ul>
+      </div>
+
+      <div class="skill-group reveal">
+        <p class="skill-group-title">Systems & Tools</p>
+        <ul class="skill-list">
+          <li>Multiplayer networking</li>
+          <li>Unity Input System</li>
+          <li>Git / Version control</li>
+          <li>Addressables / AssetBundles</li>
+          <li>Jira / Agile workflows</li>
+        </ul>
+      </div>
+
+      <div class="skill-group reveal">
+        <p class="skill-group-title">Game Genres</p>
+        <ul class="skill-list">
+          <li>VR / XR applications</li>
+          <li>Platformer</li>
+          <li>Shooter</li>
+          <li>Rogue-like</li>
+          <li>Hyper-casual / Puzzle</li>
+        </ul>
+      </div>
+
+      <div class="skill-group reveal">
+        <p class="skill-group-title">Design & Art</p>
+        <ul class="skill-list">
+          <li>Shader / VFX graph</li>
+          <li>Level design</li>
+          <li>UI/UX for games</li>
+          <li>Blender (basic)</li>
+          <li>Figma</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume">
+    <p class="section-label">Resume</p>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-divider"></div>
+    <div class="resume-inner reveal">
+      <div class="resume-icon">📄</div>
+      <h3>Download Full Resume</h3>
+      <p>Get the complete picture — projects, experience, and education in one document.</p>
+      <a class="btn btn-primary" href="#" onclick="alert('Add your resume PDF link here!')">
+        Download Resume (PDF)
+      </a>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">2022 – Present</div>
+          <div class="timeline-content">
+            <p class="timeline-role">VR / Game Developer</p>
+            <p class="timeline-company">Current Role — Add Company Name</p>
+            <p class="timeline-desc">
+              Building a networked VR tabletop application with CesiumForUnity, XR Interaction Toolkit,
+              and Unity Netcode. Responsible for geospatial rendering, multiplayer architecture, and
+              XR interaction design.
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2019 – 2022</div>
+          <div class="timeline-content">
+            <p class="timeline-role">Game Developer</p>
+            <p class="timeline-company">Previous Role — Add Company Name</p>
+            <p class="timeline-desc">
+              Shipped multiple titles across genres including hyper-casual, shooter, puzzle,
+              and rogue-like. Owned gameplay programming, UI systems, and performance optimisation
+              for mobile platforms.
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Add Year</div>
+          <div class="timeline-content">
+            <p class="timeline-role">Add your degree / certification</p>
+            <p class="timeline-company">Add Institution Name</p>
+            <p class="timeline-desc">Add relevant academic or certification details here.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <p class="section-label">Contact</p>
+      <h2 class="section-title">Let's Build Something</h2>
+      <div class="section-divider"></div>
+      <p class="reveal">
+        Whether it's a VR collaboration, a game project, or just a conversation about
+        immersive tech — my inbox is open.
+      </p>
+      <div class="contact-links reveal">
+        <a class="contact-link" href="mailto:palak.narula123@gmail.com">
+          ✉️ &nbsp; palak.narula123@gmail.com
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/palak-narula-dev/" target="_blank" rel="noopener">
+          💼 &nbsp; LinkedIn
+        </a>
+        <a class="contact-link" href="#" target="_blank" rel="noopener" onclick="alert('Add your GitHub URL here!')">
+          🐙 &nbsp; GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Palak Narula &nbsp;·&nbsp; Built with HTML &amp; CSS &nbsp;·&nbsp; Hosted on GitHub Pages</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => observer.observe(el));
+
+    // Active nav highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 200) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current
+          ? 'var(--cyan)' : '';
+      });
+    });
+  </script>
+</body>
+</html>
