@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Palak Narula — XR & Game Developer</title>
+  <title>Palak Narula — Game & XR Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
@@ -34,7 +34,6 @@
       overflow-x: hidden;
     }
 
-    /* ── GRID BACKGROUND ── */
     body::before {
       content: '';
       position: fixed;
@@ -56,7 +55,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 1.2rem 4rem;
-      background: rgba(9,9,15,0.85);
+      background: rgba(9,9,15,0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -153,7 +152,7 @@
     .hero-role strong { color: var(--violet-l); font-weight: 500; }
 
     .hero-desc {
-      max-width: 560px;
+      max-width: 600px;
       margin: 1.5rem auto 0;
       font-size: 0.95rem;
       color: var(--body);
@@ -181,6 +180,7 @@
       text-decoration: none;
       transition: all 0.25s;
       cursor: pointer;
+      border: none;
     }
     .btn-primary {
       background: var(--cyan);
@@ -213,9 +213,6 @@
       font-size: 0.65rem;
       letter-spacing: 0.15em;
       color: rgba(0,229,255,0.4);
-      animation: pulse 2s infinite;
-      opacity: 0;
-      animation: fadeIn 1s 2s forwards, pulse 2s 3s infinite;
     }
     .scroll-hint::after {
       content: '';
@@ -264,7 +261,7 @@
     /* ── ABOUT ── */
     #about .about-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1.6fr;
       gap: 4rem;
       align-items: center;
     }
@@ -276,10 +273,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
-      color: rgba(0,229,255,0.3);
-      letter-spacing: 0.1em;
       position: relative;
       overflow: hidden;
     }
@@ -301,16 +294,34 @@
       font-size: 2.5rem;
       font-weight: 700;
       color: #09090f;
+      z-index: 1;
     }
     .about-text p { margin-bottom: 1rem; font-size: 0.95rem; }
     .about-text p:last-child { margin-bottom: 0; }
     .highlight { color: var(--cyan); }
     .highlight-v { color: var(--violet-l); }
 
+    .about-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+    .chip {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.7rem;
+      border-radius: 3px;
+      background: rgba(0,229,255,0.07);
+      color: var(--cyan);
+      border: 1px solid rgba(0,229,255,0.15);
+    }
+
     /* ── PROJECTS ── */
     #projects .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 1.5rem;
     }
     .project-card {
@@ -319,13 +330,40 @@
       border-radius: 8px;
       overflow: hidden;
       transition: all 0.3s;
-      cursor: pointer;
+      display: flex;
+      flex-direction: column;
     }
     .project-card:hover {
       border-color: rgba(0,229,255,0.35);
       transform: translateY(-4px);
       box-shadow: 0 16px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,229,255,0.1);
     }
+    .project-links {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      padding: 0 1.4rem 1.4rem;
+      margin-top: auto;
+    }
+    .project-link {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      padding: 0.3rem 0.7rem;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      color: var(--body);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .project-link:hover {
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+    .project-link.gplay { border-color: rgba(52,211,153,0.3); color: #34d399; }
+    .project-link.gplay:hover { border-color: #34d399; background: rgba(52,211,153,0.05); }
+    .project-link.appstore { border-color: rgba(96,165,250,0.3); color: #60a5fa; }
+    .project-link.appstore:hover { border-color: #60a5fa; background: rgba(96,165,250,0.05); }
     .project-thumb {
       width: 100%;
       aspect-ratio: 16/9;
@@ -333,10 +371,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.7rem;
-      color: rgba(0,229,255,0.25);
-      letter-spacing: 0.1em;
+      font-size: 2.5rem;
       border-bottom: 1px solid var(--border);
       position: relative;
       overflow: hidden;
@@ -346,16 +381,9 @@
       position: absolute;
       inset: 0;
       background: repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        rgba(0,229,255,0.015) 2px,
-        rgba(0,229,255,0.015) 4px
+        0deg, transparent, transparent 2px,
+        rgba(0,229,255,0.015) 2px, rgba(0,229,255,0.015) 4px
       );
-    }
-    .project-thumb-icon {
-      font-size: 2.5rem;
-      z-index: 1;
     }
     .project-body { padding: 1.4rem; }
     .project-tags {
@@ -381,12 +409,12 @@
     }
     .project-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 600;
       color: var(--light);
       margin-bottom: 0.4rem;
     }
-    .project-desc { font-size: 0.88rem; line-height: 1.6; color: var(--body); }
+    .project-desc { font-size: 0.87rem; line-height: 1.6; color: var(--body); }
 
     /* ── SKILLS ── */
     #skills .skills-grid {
@@ -420,91 +448,116 @@
       align-items: center;
       gap: 0.5rem;
     }
-    .skill-list li::before {
-      content: '▸';
-      color: var(--cyan);
-      font-size: 0.6rem;
-      opacity: 0.7;
-    }
+    .skill-list li::before { content: '▸'; color: var(--cyan); font-size: 0.6rem; opacity: 0.7; }
 
-    /* ── RESUME ── */
-    #resume .resume-inner {
+    /* ── RESUME / EXPERIENCE ── */
+    #resume .resume-download {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 3rem;
-      text-align: center;
+      padding: 2rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
-    .resume-icon {
-      font-size: 3rem;
-      margin-bottom: 1rem;
-    }
-    .resume-inner h3 {
+    .resume-download h3 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.4rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--light);
+      margin-bottom: 0.3rem;
+    }
+    .resume-download p { font-size: 0.87rem; }
+
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 2rem;
+      padding-bottom: 2.5rem;
+      position: relative;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-left { text-align: right; padding-top: 0.15rem; }
+    .timeline-date {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--cyan);
+      letter-spacing: 0.05em;
+      line-height: 1.5;
+    }
+    .timeline-company {
+      font-size: 0.78rem;
+      color: var(--violet-l);
+      margin-top: 0.2rem;
+    }
+    .timeline-loc {
+      font-size: 0.72rem;
+      color: rgba(176,176,204,0.5);
+      margin-top: 0.1rem;
+    }
+    .timeline-right { padding-left: 1.8rem; position: relative; border-left: 1px solid var(--border); }
+    .timeline-right::before {
+      content: '';
+      position: absolute;
+      left: -0.38rem;
+      top: 0.38rem;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+    .timeline-role {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
       font-weight: 600;
       color: var(--light);
       margin-bottom: 0.6rem;
     }
-    .resume-inner p { font-size: 0.9rem; margin-bottom: 1.8rem; }
-    .timeline {
-      text-align: left;
-      margin-top: 2.5rem;
-      border-top: 1px solid var(--border);
-      padding-top: 2rem;
-    }
-    .timeline-item {
-      display: grid;
-      grid-template-columns: 160px 1fr;
-      gap: 2rem;
-      margin-bottom: 2rem;
+    .timeline-projects { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 0.8rem; }
+    .timeline-projects li { font-size: 0.87rem; }
+    .proj-name { color: var(--cyan); font-weight: 500; }
+    .timeline-bullets { list-style: none; margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.3rem; }
+    .timeline-bullets li {
+      font-size: 0.83rem;
+      color: var(--body);
+      padding-left: 1rem;
       position: relative;
     }
-    .timeline-item::before {
-      content: '';
-      position: absolute;
-      left: 160px;
-      top: 0.4rem;
-      bottom: -2rem;
-      width: 1px;
-      background: var(--border);
+    .timeline-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--cyan); font-size: 0.6rem; top: 0.25rem; }
+
+    /* ── EDUCATION ── */
+    #education .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
     }
-    .timeline-item:last-child::before { display: none; }
-    .timeline-date {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--cyan);
-      text-align: right;
-      padding-top: 0.2rem;
-      letter-spacing: 0.05em;
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.4rem;
     }
-    .timeline-content { padding-left: 1.5rem; position: relative; }
-    .timeline-content::before {
-      content: '';
-      position: absolute;
-      left: -0.35rem;
-      top: 0.4rem;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 8px var(--cyan);
-    }
-    .timeline-role {
+    .edu-degree {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 600;
       color: var(--light);
+      margin-bottom: 0.3rem;
     }
-    .timeline-company { font-size: 0.85rem; color: var(--violet-l); margin-bottom: 0.3rem; }
-    .timeline-desc { font-size: 0.85rem; }
+    .edu-school { font-size: 0.85rem; color: var(--violet-l); margin-bottom: 0.2rem; }
+    .edu-meta {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: rgba(176,176,204,0.5);
+    }
 
     /* ── CONTACT ── */
     #contact { text-align: center; }
-    #contact .contact-inner {
-      max-width: 560px;
-      margin: 0 auto;
-    }
+    #contact .contact-inner { max-width: 560px; margin: 0 auto; }
     #contact p { font-size: 0.95rem; margin-bottom: 2rem; }
     .contact-links {
       display: flex;
@@ -551,14 +604,6 @@
       from { opacity: 0; transform: translateY(20px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 0.4; }
-      50% { opacity: 1; }
-    }
     @keyframes glitch1 {
       0%, 90%, 100% { transform: translate(0); opacity: 0; }
       91% { transform: translate(-3px, 1px); opacity: 0.7; }
@@ -572,16 +617,12 @@
       97% { transform: translate(0); opacity: 0; }
     }
 
-    /* ── SCROLL REVEAL ── */
     .reveal {
       opacity: 0;
       transform: translateY(30px);
       transition: opacity 0.6s ease, transform 0.6s ease;
     }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 768px) {
@@ -589,10 +630,11 @@
       .nav-links { display: none; }
       section { padding: 4rem 1.5rem; }
       #about .about-grid { grid-template-columns: 1fr; gap: 2rem; }
-      .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
-      .timeline-item::before { display: none; }
-      .timeline-date { text-align: left; }
-      .timeline-content { padding-left: 1rem; }
+      .timeline-item { grid-template-columns: 1fr; gap: 0.4rem; }
+      .timeline-left { text-align: left; }
+      .timeline-right { border-left: none; padding-left: 0; }
+      .timeline-right::before { display: none; }
+      .resume-download { flex-direction: column; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -609,25 +651,25 @@
       <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
-      <li><a href="#resume">Resume</a></li>
+      <li><a href="#resume">Experience</a></li>
+      <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
 
   <!-- HERO -->
   <section id="hero">
-    <p class="hero-eyebrow">XR &amp; Game Developer</p>
+    <p class="hero-eyebrow">Game &amp; XR Developer · Delhi, India</p>
     <h1 class="hero-name">
       <span class="glitch" data-text="Palak">Palak</span><br/>
       <span style="color: var(--light);">Narula</span>
     </h1>
     <p class="hero-role">
-      Building <strong>immersive worlds</strong> at the intersection of<br/>
-      VR, real-time 3D &amp; multiplayer systems
+      <strong>6+ years</strong> shipping games &amp; immersive XR experiences
     </p>
     <p class="hero-desc">
-      5+ years shipping games and XR experiences — from hyper-casual mobile titles
-      to networked VR applications with geospatial 3D maps running on physical tables.
+      From hyper-casual mobile titles to 6-DoF VR simulations for Toyota —
+      I build engaging, polished, and technically robust game experiences across platforms.
     </p>
     <div class="hero-ctas">
       <a class="btn btn-primary" href="#projects">View Projects</a>
@@ -647,27 +689,30 @@
       </div>
       <div class="about-text">
         <p>
-          I'm <span class="highlight">Palak Narula</span>, a game developer specialising in
-          <span class="highlight-v">VR/XR applications</span> and real-time multiplayer systems.
-          Currently building a VR tabletop application that renders a live
-          <span class="highlight">Cesium 3D geospatial map</span> on a physical table with
-          collaborative multiplayer networking.
+          I'm <span class="highlight">Palak Narula</span>, a Game Programmer with a
+          <span class="highlight-v">B.Tech in Computer Science</span> and 6+ years of experience
+          overseeing the game design process from programming and development to successful delivery.
         </p>
         <p>
-          My work spans the full dev lifecycle — from gameplay programming and
-          physics systems to networked architectures and XR interaction design.
-          I thrive in environments where cutting-edge tech meets creative problem solving.
+          I'm adept at implementing stellar graphics and gameplay — including combat dynamics,
+          logic scripts, and character movement — with extreme precision. I've shipped titles across
+          <span class="highlight">platformer, hyper-casual, shooter, puzzle, rogue-like, AR, VR, and MR</span> genres.
         </p>
         <p>
-          When I'm not pushing commits, I'm exploring new XR frameworks, tinkering
-          with spatial computing concepts, and thinking about how immersive tech
-          can reshape how humans interact with information.
+          Currently at <span class="highlight-v">Threye Interactive</span>, I work on XR projects
+          including a 6-DoF VR vehicle training simulation for Toyota and multiple AR/VR/MR
+          interactive experiences in Unity.
         </p>
-        <p style="margin-top: 1.5rem;">
-          <a class="btn btn-ghost" href="mailto:palak.narula123@gmail.com" style="display:inline-block; font-size:0.8rem;">
-            palak.narula123@gmail.com
-          </a>
-        </p>
+        <div class="about-chips">
+          <span class="chip">Unity 3D/2D</span>
+          <span class="chip">AR / VR / MR</span>
+          <span class="chip">C#</span>
+          <span class="chip">C++</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">Game Maker</span>
+          <span class="chip">Visual Studio</span>
+          <span class="chip">GIT</span>
+        </div>
       </div>
     </div>
   </section>
@@ -675,117 +720,138 @@
   <!-- PROJECTS -->
   <section id="projects">
     <p class="section-label">Projects</p>
-    <h2 class="section-title">Things I've Built</h2>
+    <h2 class="section-title">Games & XR Experiences</h2>
     <div class="section-divider"></div>
     <div class="projects-grid">
 
       <div class="project-card reveal">
-        <div class="project-thumb">
-          <div class="project-thumb-icon">🌍</div>
-        </div>
+        <div class="project-thumb">🚗</div>
         <div class="project-body">
           <div class="project-tags">
+            <span class="tag violet">VR · 6-DoF</span>
             <span class="tag">Unity</span>
-            <span class="tag violet">VR / XR</span>
-            <span class="tag">Cesium</span>
-            <span class="tag">Netcode</span>
+            <span class="tag">Simulation</span>
           </div>
-          <p class="project-title">VR Tabletop Geospatial Map</p>
-          <p class="project-desc">
-            A multiplayer VR application that streams a live Cesium 3D tileset onto a
-            physical table surface. Features geo-locked polyline drawing, section-box clipping,
-            and real-time networked collaboration.
-          </p>
+          <p class="project-title">LMV Toyota VR Training</p>
+          <p class="project-desc">A 6-DoF VR-based vehicle training and simulation system developed for Toyota. Responsible for VR implementation, UI design, gameplay mechanics, and user database management.</p>
+        </div>
+        <div class="project-links">
+          <a class="project-link" href="https://www.threye.com/" target="_blank" rel="noopener">🌐 Threye.com</a>
         </div>
       </div>
 
       <div class="project-card reveal">
-        <div class="project-thumb">
-          <div class="project-thumb-icon">🎮</div>
-        </div>
+        <div class="project-thumb">✈️</div>
         <div class="project-body">
           <div class="project-tags">
+            <span class="tag violet">Action</span>
             <span class="tag">Unity</span>
-            <span class="tag">C#</span>
-            <span class="tag violet">Platformer</span>
+            <span class="tag">Mobile</span>
           </div>
-          <p class="project-title">Platformer Game</p>
-          <p class="project-desc">
-            A polished 2D/3D platformer featuring responsive movement systems,
-            custom physics interactions, and handcrafted level design. Add your project details here.
-          </p>
+          <p class="project-title">Fighter Pilot — Iron Bird</p>
+          <p class="project-desc">Arcade fast-paced action-adventure game where players fly iconic modern-era jet combat aircraft loaded with power and complete high-stakes missions.</p>
+        </div>
+        <div class="project-links">
+          <a class="project-link gplay" href="https://play.google.com/store/apps/details?id=com.threye.fighterpilot.ironbird" target="_blank" rel="noopener">▶ Google Play</a>
+          <a class="project-link appstore" href="https://apps.apple.com/us/app/fighter-pilot-iron-bird/id6456407695" target="_blank" rel="noopener"> App Store</a>
         </div>
       </div>
 
       <div class="project-card reveal">
-        <div class="project-thumb">
-          <div class="project-thumb-icon">🔫</div>
-        </div>
+        <div class="project-thumb">🛩️</div>
         <div class="project-body">
           <div class="project-tags">
+            <span class="tag violet">Action</span>
             <span class="tag">Unity</span>
-            <span class="tag">C#</span>
-            <span class="tag violet">Shooter</span>
+            <span class="tag">Mobile</span>
           </div>
-          <p class="project-title">Shooter Project</p>
-          <p class="project-desc">
-            Fast-paced shooter with tight gunplay mechanics, AI enemy systems,
-            and procedurally generated encounter zones. Add your project details here.
-          </p>
+          <p class="project-title">Fighter Pilot — Heavy Fire</p>
+          <p class="project-desc">Step into the boots of a fighter pilot and fly iconic modern-era jet combat airplanes, providing close air battle support to army and navy units engaged in war.</p>
+        </div>
+        <div class="project-links">
+          <a class="project-link gplay" href="https://play.google.com/store/apps/details?id=com.threye.fighterpilot.cas.a10" target="_blank" rel="noopener">▶ Google Play</a>
+          <a class="project-link appstore" href="https://apps.apple.com/in/app/fighter-pilot-heavyfire/id1555426750" target="_blank" rel="noopener"> App Store</a>
         </div>
       </div>
 
       <div class="project-card reveal">
-        <div class="project-thumb">
-          <div class="project-thumb-icon">🃏</div>
-        </div>
+        <div class="project-thumb">🥽</div>
         <div class="project-body">
           <div class="project-tags">
+            <span class="tag violet">AR / VR / MR</span>
             <span class="tag">Unity</span>
-            <span class="tag violet">Rogue-like</span>
-            <span class="tag">C#</span>
+            <span class="tag">XR</span>
           </div>
-          <p class="project-title">Rogue-like Card Game</p>
-          <p class="project-desc">
-            Procedurally generated runs with a card-based combat system, progressive
-            difficulty scaling, and persistent meta-progression. Add your project details here.
-          </p>
+          <p class="project-title">XR Projects (AR/VR/MR)</p>
+          <p class="project-desc">Collaborated on design, development, and optimisation of user interfaces and interactive experiences for multiple AR, VR, and MR projects — focusing on user engagement and intuitive navigation.</p>
         </div>
       </div>
 
       <div class="project-card reveal">
-        <div class="project-thumb">
-          <div class="project-thumb-icon">🧩</div>
-        </div>
+        <div class="project-thumb">🎵</div>
         <div class="project-body">
           <div class="project-tags">
+            <span class="tag violet">Music</span>
             <span class="tag">Unity</span>
+            <span class="tag">Mobile</span>
+          </div>
+          <p class="project-title">Song Beat — Music Game</p>
+          <p class="project-desc">A Unity-based rhythm music game where players enjoy different songs while playing and unlock rewards progressively. Built during tenure at Hungama Gameshastra.</p>
+        </div>
+        <div class="project-links">
+          <a class="project-link gplay" href="https://play.google.com/store/apps/details?id=com.hungamagamestudio.sb" target="_blank" rel="noopener">▶ Google Play</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-thumb">🟦</div>
+        <div class="project-body">
+          <div class="project-tags">
             <span class="tag violet">Puzzle</span>
-            <span class="tag">Mobile</span>
+            <span class="tag">Unity</span>
+            <span class="tag">Android</span>
           </div>
-          <p class="project-title">Puzzle Game</p>
-          <p class="project-desc">
-            A satisfying puzzle game with escalating mechanics, clean UI, and
-            optimised performance for mobile platforms. Add your project details here.
-          </p>
+          <p class="project-title">Bounce Block</p>
+          <p class="project-desc">Engineered in collaboration with team members, this Android game achieved compatibility across 95% of platform devices and reduced crash reports by 40% through targeted optimisation.</p>
         </div>
       </div>
 
       <div class="project-card reveal">
-        <div class="project-thumb">
-          <div class="project-thumb-icon">⚡</div>
-        </div>
+        <div class="project-thumb">🎰</div>
         <div class="project-body">
           <div class="project-tags">
+            <span class="tag violet">Casino · Web</span>
+            <span class="tag">CreateJS</span>
+            <span class="tag">PixiJS</span>
+          </div>
+          <p class="project-title">12 Slots & Casino Games</p>
+          <p class="project-desc">Created 12 web-based slots and casino games coded with CreateJS, PixiJS, and PhaserJS, delivering polished browser-based gaming experiences.</p>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-thumb">🐟</div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag violet">Educational</span>
+            <span class="tag">PixiJS</span>
+            <span class="tag">Web</span>
+          </div>
+          <p class="project-title">Deep Sea Fishing</p>
+          <p class="project-desc">A web typing and educational game built with PixiJS. Features multiple difficulty levels (easy, medium, hard, insane) with curated word lists to improve typing speed.</p>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-thumb">🏃</div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag violet">Runner</span>
             <span class="tag">Unity</span>
-            <span class="tag violet">Hyper-casual</span>
             <span class="tag">Mobile</span>
           </div>
-          <p class="project-title">Hyper-Casual Title</p>
-          <p class="project-desc">
-            Addictive one-tap gameplay loop designed for maximum retention, fast
-            iteration, and monetisation-ready architecture. Add your project details here.
-          </p>
+          <p class="project-title">Jenifa Adventure</p>
+          <p class="project-desc">Designed and led the development of a runner game with progressively challenging levels. Players navigate hardships and enemies to reach level goals.</p>
         </div>
       </div>
 
@@ -800,119 +866,200 @@
     <div class="skills-grid">
 
       <div class="skill-group reveal">
-        <p class="skill-group-title">Engines & Frameworks</p>
+        <p class="skill-group-title">Engines & Platforms</p>
         <ul class="skill-list">
-          <li>Unity (URP / HDRP)</li>
-          <li>XR Interaction Toolkit</li>
-          <li>CesiumForUnity</li>
-          <li>Unity Netcode</li>
-          <li>Odin Inspector</li>
+          <li>Unity 3D / 2D</li>
+          <li>Game Maker</li>
+          <li>AR Foundation</li>
+          <li>XR Plugin Management</li>
         </ul>
       </div>
 
       <div class="skill-group reveal">
         <p class="skill-group-title">Languages</p>
         <ul class="skill-list">
-          <li>C# (primary)</li>
-          <li>HLSL / ShaderLab</li>
-          <li>Python (tooling)</li>
-          <li>JSON / XML</li>
+          <li>C# / .NET</li>
+          <li>C++</li>
+          <li>Java</li>
+          <li>JavaScript</li>
+          <li>HTML5</li>
         </ul>
       </div>
 
       <div class="skill-group reveal">
-        <p class="skill-group-title">XR & Spatial</p>
+        <p class="skill-group-title">XR & Immersive</p>
         <ul class="skill-list">
-          <li>Meta Quest development</li>
-          <li>Hand tracking / controllers</li>
-          <li>Geospatial / ECEF maths</li>
-          <li>VR UI / World-space canvas</li>
-          <li>AR Foundation</li>
+          <li>AR / VR / MR development</li>
+          <li>6-DoF VR systems</li>
+          <li>VR UI & interaction design</li>
+          <li>Simulation systems</li>
         </ul>
       </div>
 
       <div class="skill-group reveal">
-        <p class="skill-group-title">Systems & Tools</p>
+        <p class="skill-group-title">Web Game Dev</p>
         <ul class="skill-list">
-          <li>Multiplayer networking</li>
-          <li>Unity Input System</li>
-          <li>Git / Version control</li>
-          <li>Addressables / AssetBundles</li>
-          <li>Jira / Agile workflows</li>
+          <li>CreateJS</li>
+          <li>PixiJS</li>
+          <li>PhaserJS</li>
+          <li>HTML5 Canvas</li>
         </ul>
       </div>
 
       <div class="skill-group reveal">
-        <p class="skill-group-title">Game Genres</p>
+        <p class="skill-group-title">Core Skills</p>
         <ul class="skill-list">
-          <li>VR / XR applications</li>
-          <li>Platformer</li>
-          <li>Shooter</li>
-          <li>Rogue-like</li>
-          <li>Hyper-casual / Puzzle</li>
+          <li>Gameplay programming</li>
+          <li>SDK / API integration</li>
+          <li>Performance optimisation</li>
+          <li>Quality assurance</li>
+          <li>Issue resolution</li>
         </ul>
       </div>
 
       <div class="skill-group reveal">
-        <p class="skill-group-title">Design & Art</p>
+        <p class="skill-group-title">Tools & Workflow</p>
         <ul class="skill-list">
-          <li>Shader / VFX graph</li>
-          <li>Level design</li>
-          <li>UI/UX for games</li>
-          <li>Blender (basic)</li>
-          <li>Figma</li>
+          <li>Visual Studio</li>
+          <li>GIT / Version control</li>
+          <li>Agile / Team collaboration</li>
+          <li>Android / iOS publishing</li>
         </ul>
       </div>
 
     </div>
   </section>
 
-  <!-- RESUME -->
+  <!-- EXPERIENCE -->
   <section id="resume">
-    <p class="section-label">Resume</p>
-    <h2 class="section-title">Experience</h2>
+    <p class="section-label">Experience</p>
+    <h2 class="section-title">Work History</h2>
     <div class="section-divider"></div>
-    <div class="resume-inner reveal">
-      <div class="resume-icon">📄</div>
-      <h3>Download Full Resume</h3>
-      <p>Get the complete picture — projects, experience, and education in one document.</p>
-      <a class="btn btn-primary" href="#" onclick="alert('Add your resume PDF link here!')">
-        Download Resume (PDF)
-      </a>
 
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-date">2022 – Present</div>
-          <div class="timeline-content">
-            <p class="timeline-role">VR / Game Developer</p>
-            <p class="timeline-company">Current Role — Add Company Name</p>
-            <p class="timeline-desc">
-              Building a networked VR tabletop application with CesiumForUnity, XR Interaction Toolkit,
-              and Unity Netcode. Responsible for geospatial rendering, multiplayer architecture, and
-              XR interaction design.
-            </p>
-          </div>
+    <div class="resume-download reveal">
+      <div>
+        <h3>📄 Full Resume</h3>
+        <p>Download the complete resume with all projects and achievements.</p>
+      </div>
+      <a class="btn btn-primary" href="Palak_Narula_Resume.pdf" download>Download PDF</a>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item reveal">
+        <div class="timeline-left">
+          <div class="timeline-date">Aug '22 – Present</div>
+          <div class="timeline-company">Threye Interactive Pvt. Ltd.</div>
+          <div class="timeline-loc">Delhi, India</div>
         </div>
-        <div class="timeline-item">
-          <div class="timeline-date">2019 – 2022</div>
-          <div class="timeline-content">
-            <p class="timeline-role">Game Developer</p>
-            <p class="timeline-company">Previous Role — Add Company Name</p>
-            <p class="timeline-desc">
-              Shipped multiple titles across genres including hyper-casual, shooter, puzzle,
-              and rogue-like. Owned gameplay programming, UI systems, and performance optimisation
-              for mobile platforms.
-            </p>
-          </div>
+        <div class="timeline-right">
+          <p class="timeline-role">Game Developer II</p>
+          <ul class="timeline-projects">
+            <li><span class="proj-name">Fighter Pilot – Iron Bird</span> — Arcade action-adventure jet combat game on Unity.</li>
+            <li><span class="proj-name">Fighter Pilot – Heavy Fire</span> — Fast-paced jet combat game with close air battle support mechanics.</li>
+            <li><span class="proj-name">XR Projects (AR/VR/MR)</span> — UI and interactive experience design across multiple immersive platforms.</li>
+            <li><span class="proj-name">LMV Toyota</span> — 6-DoF VR vehicle training &amp; simulation system; VR implementation, UI design, gameplay mechanics, database management.</li>
+          </ul>
         </div>
-        <div class="timeline-item">
-          <div class="timeline-date">Add Year</div>
-          <div class="timeline-content">
-            <p class="timeline-role">Add your degree / certification</p>
-            <p class="timeline-company">Add Institution Name</p>
-            <p class="timeline-desc">Add relevant academic or certification details here.</p>
-          </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-left">
+          <div class="timeline-date">Nov '20 – Aug '22</div>
+          <div class="timeline-company">Hungama Gameshastra</div>
+          <div class="timeline-loc">Hyderabad, India</div>
         </div>
+        <div class="timeline-right">
+          <p class="timeline-role">Game Developer I</p>
+          <ul class="timeline-projects">
+            <li><span class="proj-name">Song Beat</span> — Unity music rhythm game with progressive unlockable rewards.</li>
+          </ul>
+          <ul class="timeline-bullets">
+            <li>Utilised advanced computer languages with 2D &amp; 3D graphics for coding and delivering with optimal precision.</li>
+            <li>Programmed and tested games to ensure quality and facilitate better performance.</li>
+            <li>Identified and resolved bugs in the beta version of multiple titles.</li>
+            <li>Coordinated with technical and design teams to deliver projects within time-frame and budget.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-left">
+          <div class="timeline-date">Jun '19 – Oct '20</div>
+          <div class="timeline-company">RV Technologies</div>
+          <div class="timeline-loc">Mohali, India</div>
+        </div>
+        <div class="timeline-right">
+          <p class="timeline-role">Unity Game Developer</p>
+          <ul class="timeline-projects">
+            <li><span class="proj-name">Jenifa Spell</span> — Educational word game.</li>
+            <li><span class="proj-name">Jenifa Adventure</span> — Runner game with levels and hardships.</li>
+            <li><span class="proj-name">Deep Sea Fishing</span> — PixiJS web typing &amp; educational game.</li>
+            <li><span class="proj-name">Move the Block</span> — Puzzle game: navigate traffic by moving a car.</li>
+            <li><span class="proj-name">Laser Run</span> — Multiplayer race game with health/speed dynamics.</li>
+          </ul>
+          <ul class="timeline-bullets">
+            <li>Helped in technical development while coding new features and enhancements.</li>
+            <li>Implemented gameplay with team including combat dynamics, logic scripts, and movement for 5+ games.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-left">
+          <div class="timeline-date">Nov '16 – May '18</div>
+          <div class="timeline-company">Ommzi Solutions</div>
+          <div class="timeline-loc">Mohali, India</div>
+        </div>
+        <div class="timeline-right">
+          <p class="timeline-role">Game Developer</p>
+          <ul class="timeline-bullets">
+            <li>Engineered Bounce Block — optimised performance on Android, compatible across 95% of devices, crash reports reduced by 40%.</li>
+            <li>Created 12 slots &amp; casino web games using CreateJS, PixiJS, and PhaserJS.</li>
+            <li>Enhanced load performance for 5 mobile games by optimising asset delivery.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-left">
+          <div class="timeline-date">Jan '16 – Aug '16</div>
+          <div class="timeline-company">Solitaire Infosys</div>
+          <div class="timeline-loc">Mohali, India</div>
+        </div>
+        <div class="timeline-right">
+          <p class="timeline-role">Unity Internship</p>
+          <ul class="timeline-bullets">
+            <li>Collaborated with the gaming department using Unity for 6 months.</li>
+            <li>Implemented interactive game modules deployed in live environments.</li>
+            <li>Shipped "2 Car Racing" on Android and iOS through the company's profile.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="section-label">Education</p>
+    <h2 class="section-title">Academic Background</h2>
+    <div class="section-divider"></div>
+    <div class="edu-grid reveal">
+      <div class="edu-card">
+        <p class="edu-degree">B.Tech — Computer Science</p>
+        <p class="edu-school">Rayat and Bahra University</p>
+        <p class="edu-meta">Mar '12 – Jun '16 · Mohali, India</p>
+      </div>
+      <div class="edu-card">
+        <p class="edu-degree">Higher Secondary</p>
+        <p class="edu-school">D.C Model Sr. Sec School</p>
+        <p class="edu-meta">Jan '11 – Mar '12 · Ferozepur, India</p>
+      </div>
+      <div class="edu-card">
+        <p class="edu-degree">Senior Secondary</p>
+        <p class="edu-school">Saint Joseph's Convent School</p>
+        <p class="edu-meta">Jan '09 – Mar '10 · Ferozepur, India</p>
       </div>
     </div>
   </section>
@@ -923,54 +1070,34 @@
       <p class="section-label">Contact</p>
       <h2 class="section-title">Let's Build Something</h2>
       <div class="section-divider"></div>
-      <p class="reveal">
-        Whether it's a VR collaboration, a game project, or just a conversation about
-        immersive tech — my inbox is open.
-      </p>
+      <p class="reveal">Open to game development opportunities, XR collaborations, and interesting projects. Feel free to reach out!</p>
       <div class="contact-links reveal">
-        <a class="contact-link" href="mailto:palak.narula123@gmail.com">
-          ✉️ &nbsp; palak.narula123@gmail.com
-        </a>
-        <a class="contact-link" href="https://www.linkedin.com/in/palak-narula-dev/" target="_blank" rel="noopener">
-          💼 &nbsp; LinkedIn
-        </a>
-        <a class="contact-link" href="#" target="_blank" rel="noopener" onclick="alert('Add your GitHub URL here!')">
-          🐙 &nbsp; GitHub
-        </a>
+        <a class="contact-link" href="mailto:palak.narula123@gmail.com">✉️ &nbsp; palak.narula123@gmail.com</a>
+        <a class="contact-link" href="tel:+918591704423">📞 &nbsp; +91 85917 04423</a>
+        <a class="contact-link" href="https://www.linkedin.com/in/palak-narula-dev/" target="_blank" rel="noopener">💼 &nbsp; LinkedIn</a>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
   <footer>
-    <p>© 2026 Palak Narula &nbsp;·&nbsp; Built with HTML &amp; CSS &nbsp;·&nbsp; Hosted on GitHub Pages</p>
+    <p>© 2026 Palak Narula &nbsp;·&nbsp; Game & XR Developer &nbsp;·&nbsp; Delhi, India</p>
   </footer>
 
   <script>
-    // Scroll reveal
     const reveals = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          observer.unobserve(e.target);
-        }
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
     reveals.forEach(el => observer.observe(el));
 
-    // Active nav highlight
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-links a');
     window.addEventListener('scroll', () => {
       let current = '';
-      sections.forEach(s => {
-        if (window.scrollY >= s.offsetTop - 200) current = s.id;
-      });
-      navLinks.forEach(a => {
-        a.style.color = a.getAttribute('href') === '#' + current
-          ? 'var(--cyan)' : '';
-      });
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 200) current = s.id; });
+      navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--cyan)' : ''; });
     });
   </script>
 </body>
